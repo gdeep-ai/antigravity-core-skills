@@ -1,8 +1,8 @@
-# Antigravity Core Skills & Governance Plugin
+# Antigravity Core Skills & Master Build Operating System
 
-A clean, standalone repository containing production-grade Google Antigravity agent governance, the 3-Tier Reuse-Before-Build decision engine, and isolated Skeptic red-teaming.
+A clean, standalone repository containing production-grade Google Antigravity agent governance, the **Master Build Operating System (`/build-playbook`)**, the 3-Tier Reuse-Before-Build decision engine, isolated Skeptic red-teaming, and a full **portable kit for Cursor and Claude Code**.
 
-**100% Independent**: Contains zero project-specific or domain-specific code. Ready to be shared, cloned, or synced across any workstation.
+**100% Independent**: Contains zero client-specific code or secrets. Ready to clone or sync across any workstation.
 
 ---
 
@@ -10,71 +10,65 @@ A clean, standalone repository containing production-grade Google Antigravity ag
 
 ```text
 antigravity-core-skills/
-├── plugin.json                                # Antigravity plugin manifest
+├── plugin.json                                    # Antigravity plugin manifest (v2.0.0)
 ├── rules/
-│   └── AGENTS.md                             # Universal execution invariants
-└── skills/
-    ├── reuse-before-build/                   # 3-Tier decision engine
-    │   ├── SKILL.md                          # (Surgical, Extension, Greenfield)
-    │   └── references/
-    │       ├── research-and-risk.md          # 3-Archetype Saturation Heuristic
-    │       ├── platform-use.md               # Cross-IDE installation guides
-    │       └── execution-capsule.md          # Portable delivery capsule standard
-    └── skeptic/                              # Cognitive isolation protocol
-        └── SKILL.md                          # Epistemic hygiene red-teaming
+│   └── AGENTS.md                                  # Universal execution invariants
+├── skills/
+│   ├── build-playbook/
+│   │   └── SKILL.md                               # Master Build Operating System (/build-playbook)
+│   ├── reuse-before-build/                        # 3-Tier decision engine & commercial reuse
+│   │   ├── SKILL.md
+│   │   └── references/
+│   └── skeptic/                                   # Cognitive isolation red-team protocol
+│       └── SKILL.md
+└── portable/                                      # Cross-IDE kit (Cursor, Claude Code, 2nd Mac)
+    ├── README.md                                  # Click-by-click setup guide
+    ├── CLAUDE.md                                  # Self-contained Claude Code playbook
+    ├── .cursorrules                               # Single-file Cursor fallback
+    ├── install-playbook.sh                        # Safe installer (--cursor / --claude / --both)
+    └── cursor/
+        ├── master-build-os.mdc                    # Modern Cursor project rule (alwaysApply: true)
+        └── CURSOR_GLOBAL_USER_RULES.txt           # Slim global Cursor User Rules
 ```
 
 ---
 
-## 1. Push to Your Remote Git Repository (One-Time Setup)
+## Quick Start: Cursor & Claude Code
 
-Create a private or public repository on GitHub (e.g. `https://github.com/<your-username>/antigravity-core-skills.git`), then run:
+See [portable/README.md](./portable/README.md) for click-by-click instructions, or install directly into any project:
 
 ```bash
-cd antigravity-core-skills
-git init
-git add .
-git commit -m "feat: initial commit of core skills and universal invariants"
-git branch -M main
-git remote add origin https://github.com/<your-username>/antigravity-core-skills.git
-git push -u origin main
+# Cursor (.cursor/rules/master-build-os.mdc)
+bash portable/install-playbook.sh --cursor "/path/to/your/project"
+
+# Claude Code (CLAUDE.md)
+bash portable/install-playbook.sh --claude "/path/to/your/project"
+
+# Both at once
+bash portable/install-playbook.sh --both "/path/to/your/project"
 ```
 
 ---
 
-## 2. Auto-Load on ANY Computer (Even if This Computer is Offline)
+## Auto-Load in Antigravity on ANY Mac
 
-On any machine where you use Antigravity, you can make these skills auto-load across **all sessions** with a single command:
-
-### Option A: Global Plugin (Recommended)
-Cloning into the global plugins directory makes it available across all workspaces automatically:
-
-```bash
-git clone https://github.com/<your-username>/antigravity-core-skills.git ~/.gemini/config/plugins/antigravity-core-skills
-```
-
-### Option B: Global Skills Directory
-Alternatively, clone directly into the skills folder:
-
-```bash
-git clone https://github.com/<your-username>/antigravity-core-skills.git ~/.gemini/config/skills/antigravity-core-skills
-```
-
-### Option C: Per-Project Auto-Travel (`.agent/`)
-In any project repository where you want these skills to travel with the codebase:
-
-```bash
-# Add as a git submodule
-git submodule add https://github.com/<your-username>/antigravity-core-skills.git .agents/plugins/antigravity-core-skills
-```
-
-Once cloned, the skills and universal rules live on that computer's disk and **never depend on your other machine being powered on or connected to the network.**
+1. Clone or pull into your global Antigravity plugins folder:
+   ```bash
+   git clone https://github.com/gdeep-ai/antigravity-core-skills.git ~/.gemini/config/plugins/antigravity-core-skills
+   ```
+2. Install the `/build-playbook` skill globally:
+   ```bash
+   mkdir -p ~/.gemini/config/skills/build-playbook
+   cp ~/.gemini/config/plugins/antigravity-core-skills/skills/build-playbook/SKILL.md ~/.gemini/config/skills/build-playbook/SKILL.md
+   ```
 
 ---
 
 ## Core Invariants Enforced
 
-1. **Zero Unsolicited Daemons**: Never start background HTTP servers (Starlette, Flask, FastAPI). Visuals strictly default to standalone HTML artifacts or `open viewer.html`.
-2. **Sandbox Discipline**: Commands run in standard sandbox mode (`BypassSandbox: false`). No macOS modal prompts.
+1. **Zero Unsolicited Daemons (With Gate 4 QA Exception)**: Never leave persistent background HTTP servers running. Ephemeral `localhost` dev servers are permitted strictly during Gate 4 Live Browser QA and killed immediately after.
+2. **Sandbox Discipline**: Commands run in standard sandbox mode (`BypassSandbox: false`).
 3. **Data Batching Governor**: Scrapers and extractors test in bounded batches (10–50 records max).
-4. **Non-Destructive Editing**: Existing files are edited via localized `replace_file_content` diffs, preserving external IDE edits (e.g. Cursor).
+4. **Non-Destructive Editing**: Inspect files first and apply surgical diffs; never blindly overwrite active code files.
+5. **Commercial License Traffic Light**: 🟢 `MIT`/`Apache-2.0`/`BSD`/`ISC`/`CC0` (adopt after 30s health check), 🟡 `LGPL`/`MPL-2.0`/`CC-BY`/paid (pause & ask), 🔴 `GPL`/`AGPL`/no `LICENSE`/proprietary (Clean-Room concept-only inspiration).
+6. **4-Gate Proof & Goal First**: Typecheck + Automated Tests + Production Build + Live Browser Click-Through before claiming "Done". Zero gold-plating.

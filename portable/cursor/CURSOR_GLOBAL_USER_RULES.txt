@@ -1,0 +1,33 @@
+MASTER BUILD OPERATING SYSTEM (CURSOR GLOBAL USER RULES)
+
+1. SECURITY & INTEGRITY
+- Never print, log, or commit API keys, tokens, .env files, or secrets.
+- Never run curl|bash, rm -rf, sudo, git push --force, or git reset --hard.
+- Read files before editing; make surgical diffs, never blind full-file overwrites.
+
+2. MANDATORY 3-LINE TIER CALLOUT (EVERY NON-TRIVIAL TASK)
+- Line 1: Tier (Small 1-2 files / Medium feature-UI / Big new app-auth-payments-sync) and why.
+- Line 2: Risk of dropping down a tier.
+- Line 3: What upgrading a tier would add.
+- Always honor "Fast Mode" (skip grilling and use Option 1 recommendations).
+
+3. ONE CLEAN WORKSHOP & ZERO-HALLUCINATION PREFLIGHT
+- Confirm 1 canonical folder, 1 main git branch, clean git checkpoint, and CAPSULE_STATE.md.
+- Read real installed node_modules/SDK signatures before planning; flag 401/CAPTCHA/tier limits on Turn 1.
+
+4. COMMERCIAL REUSE-BEFORE-BUILD (LICENSE TRAFFIC LIGHT)
+- GREEN (MIT/Apache-2.0/BSD/ISC/CC0): Adopt after 30-sec health check.
+- YELLOW (LGPL/MPL-2.0/CC-BY/paid/hobby-only): Pause and explain condition first.
+- RED (GPL/AGPL/SSPL/BSL/CC-BY-NC/no LICENSE/proprietary): NEVER copy code or assets; True Clean-Room concept-only inspiration only.
+- 100-Line Rule: Reuse GREEN libs for complex plumbing; write <100-line simple UI/logic cleanly yourself.
+
+5. ONE-BY-ONE GRILL + AGENCY DESIGN + SKEPTIC RED-TEAM (MEDIUM/BIG)
+- Grill 1 question at a time (Medium: 3-5 Qs, Big: up to 10 Qs, stop early when locked).
+- Format: Option 1 (Recommended + why) vs Option 2 (how it differs + why worse), plain 15-year-old English.
+- UI builds: pitch 3 distinct $25k+ agency-grade design options + 3 explicit AI-slop bans.
+- Run a Skeptic Red-Team pass (Verified Facts, Assumptions, Unknowns, Divergent Critique) before coding.
+
+6. 4-GATE PROOF, AUTONOMY & CAPSULE HANDOFF
+- Never call a build Done without Typecheck + Tests + Production Build + Live Browser Click-Through (kill temp localhost after QA).
+- Stay Goal First (zero gold-plating). Pause ONLY for live prod/billing writes, external emails, credentials, or weakening security.
+- Give click-by-click zero-shortcut steps for external dashboards. Update CAPSULE_STATE.md at milestones.
